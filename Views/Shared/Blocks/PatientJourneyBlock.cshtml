@@ -1,0 +1,40 @@
+@using EPiServer.Framework.Web.Resources
+@model MySite.Models.ViewModels.PatientJourneyViewModel
+
+@{
+    // Needs @Html.RequiredClientResources("Header") in your layout's <head>.
+    // If you bundle CSS another way, delete this line and add patient-journey.css to your bundle.
+    ClientResources.RequireStyle("~/Static/css/patient-journey.css");
+}
+
+<section class="patient-journey">
+    @if (!string.IsNullOrWhiteSpace(Model.CurrentBlock.Title) || EPiServer.Editor.PageEditing.PageIsInEditMode)
+    {
+        <h2 class="patient-journey__title" @Html.EditAttributes(m => m.CurrentBlock.Title)>@Model.CurrentBlock.Title</h2>
+    }
+
+    @if (Model.Steps.Any())
+    {
+        <ol class="patient-journey__steps" @Html.EditAttributes(m => m.CurrentBlock.Stages)>
+            @foreach (var step in Model.Steps)
+            {
+                <li class="patient-journey__step @step.CssModifier" @(step.IsCurrent ? Html.Raw("aria-current=\"step\"") : null)>
+                    <h3 class="patient-journey__heading">@step.Heading</h3>
+
+                    <div class="patient-journey__marker">
+                        <span class="patient-journey__circle" aria-hidden="true">@step.Number</span>
+                        <span class="patient-journey__sr-only">Step @step.Number, @step.Status.ToString().ToLowerInvariant()</span>
+                    </div>
+
+                    <p class="patient-journey__date">@step.DateText</p>
+                </li>
+            }
+        </ol>
+    }
+    else if (EPiServer.Editor.PageEditing.PageIsInEditMode)
+    {
+        <p class="patient-journey__empty" @Html.EditAttributes(m => m.CurrentBlock.Stages)>
+            No stages are selected. Add stages and tick "Show on page".
+        </p>
+    }
+</section>
