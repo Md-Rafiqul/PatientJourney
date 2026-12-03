@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Controllers",
+    "\\Models",
+    "\\Models\\Blocks",
+    "\\Models\\Blocks\\PatientJourney",
+    "\\Static",
+    "\\Static\\css",
+    "\\Views",
+    "\\Views\\Shared",
+    "\\Views\\Shared\\Blocks"
+  ],
+  "SelectedNode": "\\Static\\css\\patient-journey.css",
+  "PreviewInSolutionExplorer": false
+}

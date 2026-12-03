@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Journey preview</title>
+<link rel="stylesheet" href="Static/css/patient-journey.css">
+<style>body{font-family:Arial,Helvetica,sans-serif;max-width:960px;margin:2rem auto;padding:0 16px;background:#fff}</style>
+</head>
+<body>
+<!-- Static copy of what PatientJourneyBlock.cshtml renders: 5 stages, "Show on page" ticked on all -->
+<section class="patient-journey">
+  <h2 class="patient-journey__title">Your hip replacement journey</h2>
+  <ol class="patient-journey__steps">
+    <li class="patient-journey__step patient-journey__step--completed">
+      <h3 class="patient-journey__heading">GP referral</h3>
+      <div class="patient-journey__marker"><span class="patient-journey__circle" aria-hidden="true">1</span><span class="patient-journey__sr-only">Step 1, completed</span></div>
+      <p class="patient-journey__date">04 Aug 2026</p>
+    </li>
+    <li class="patient-journey__step patient-journey__step--completed">
+      <h3 class="patient-journey__heading">Specialist consultation</h3>
+      <div class="patient-journey__marker"><span class="patient-journey__circle" aria-hidden="true">2</span><span class="patient-journey__sr-only">Step 2, completed</span></div>
+      <p class="patient-journey__date">21 Aug 2026</p>
+    </li>
+    <li class="patient-journey__step patient-journey__step--current" aria-current="step">
+      <h3 class="patient-journey__heading">Pre-admission clinic</h3>
+      <div class="patient-journey__marker"><span class="patient-journey__circle" aria-hidden="true">3</span><span class="patient-journey__sr-only">Step 3, current</span></div>
+      <p class="patient-journey__date">02 Oct 2026</p>
+    </li>
+    <li class="patient-journey__step patient-journey__step--upcoming">
+      <h3 class="patient-journey__heading">Surgery</h3>
+      <div class="patient-journey__marker"><span class="patient-journey__circle" aria-hidden="true">4</span><span class="patient-journey__sr-only">Step 4, upcoming</span></div>
+      <p class="patient-journey__date">16 Oct 2026</p>
+    </li>
+    <li class="patient-journey__step patient-journey__step--upcoming">
+      <h3 class="patient-journey__heading">Follow-up and rehab</h3>
+      <div class="patient-journey__marker"><span class="patient-journey__circle" aria-hidden="true">5</span><span class="patient-journey__sr-only">Step 5, upcoming</span></div>
+      <p class="patient-journey__date"></p>
+    </li>
+  </ol>
+</section>
+</body>
+</html>
